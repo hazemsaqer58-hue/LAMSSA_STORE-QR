@@ -1,2 +1,103 @@
-const SUPABASE_URL = "https://wzakomgsstzhcmvfudoj.supabase.co";
-const SUPABASE_KEY = "sb_publishable_mleupY-BWz6OqNAbBnjF4g_EnJNSPEB";
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lamssa Store</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 25px;
+      background: #080808;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    .card {
+      max-width: 420px;
+      margin: 40px auto;
+      padding: 30px 20px;
+      border: 2px solid #c9a34a;
+      border-radius: 18px;
+      background: #151515;
+    }
+    img {
+      max-width: 150px;
+      max-height: 150px;
+      object-fit: contain;
+    }
+    h1 { color: #d4af57; }
+    p { line-height: 1.8; }
+    a {
+      display: block;
+      margin: 12px 0;
+      padding: 14px;
+      background: #c9a34a;
+      color: #111;
+      text-decoration: none;
+      border-radius: 9px;
+      font-weight: bold;
+    }
+    footer {
+      margin-top: 30px;
+      color: #aaa;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="page">
+    <h1>لمسة ستور</h1>
+    <p>جاري تحميل الصفحة...</p>
+  </div>
+
+  <footer>Powered by Lamssa Store</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://wzakomgsstzhcmvfudoj.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_mleupY-BWz6OqNAbBnjF4g_EnJNSPEB";
+
+    const db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    async function loadPage() {
+      const slug = new URLSearchParams(location.search).get("id");
+      const page = document.getElementById("page");
+
+      if (!slug) {
+        page.innerHTML = "<h1>مرحباً بك</h1><p>لم يتم تحديد كود الصفحة</p>";
+        return;
+      }
+
+      const { data, error } = await db
+        .from("store_pages")
+        .select("*")
+        .eq("slug", slug)
+        .eq("is_active", true)
+        .maybeSingle();
+
+      if (error || !data) {
+        page.innerHTML = "<h1>لم يتم العثور على الصفحة</h1><p>تأكد من كود الصفحة أو تفعيلها.</p>";
+        return;
+      }
+
+      page.innerHTML = `
+        ${data.logo_url ? `<img src="${data.logo_url}" alt="Logo">` : ""}
+        <h1>${data.business_name || ""}</h1>
+        <p>${data.description || ""}</p>
+        ${data.phone ? `<a href="tel:${data.phone}">اتصال</a>` : ""}
+        ${data.whatsapp ? `<a href="https://wa.me/${data.whatsapp.replace(/\D/g,"")}">واتساب</a>` : ""}
+        ${data.maps_url ? `<a href="${data.maps_url}" target="_blank">موقعنا على الخريطة</a>` : ""}
+        ${data.instagram_url ? `<a href="${data.instagram_url}" target="_blank">Instagram</a>` : ""}
+        ${data.facebook_url ? `<a href="${data.facebook_url}" target="_blank">Facebook</a>` : ""}
+      `;
+    }
+
+    loadPage();
+  </script>
+</body>
+</html>
