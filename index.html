@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lamssa QR</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#101010;color:white;
+font-family:Arial,sans-serif;
+min-height:100vh;padding:30px 16px;
+display:flex;justify-content:center
+}
+.card{
+width:100%;max-width:420px;text-align:center;
+background:#1b1b1b;border:1px solid #b99a55;
+border-radius:22px;padding:30px 22px;height:fit-content
+}
+.logo{
+width:95px;height:95px;border-radius:50%;
+object-fit:cover;border:2px solid #d7b66c
+}
+h1{color:#d7b66c}
+p{color:#bbb;line-height:1.8}
+.links{display:grid;gap:12px;margin-top:25px}
+.links a{
+display:block;text-decoration:none;padding:15px;
+border-radius:12px;color:#111;background:#d7b66c;
+font-weight:bold
+}
+footer{color:#777;margin-top:28px;font-size:12px}
+</style>
+</head>
+<body>
+<main class="card">
+<img class="logo" id="logo" hidden alt="Logo">
+<h1 id="name">Lamssa QR</h1>
+<p id="description">أهلاً بك في صفحتنا الإلكترونية</p>
+<div class="links" id="links"></div>
+<footer>Powered by Lamssa Store</footer>
+</main>
+<script>
+const params=new URLSearchParams(location.search);
+const slug=params.get("id");
+if(slug){
+document.getElementById("name").textContent="جاري تحميل بيانات النشاط...";
+}else{
+document.getElementById("name").textContent="مرحباً بك";
+}
+</script>
+</body>
+</html>
